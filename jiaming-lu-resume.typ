@@ -43,9 +43,9 @@
 *TikTok* | Software Engineer Intern #h(1fr) *2026.05 -- 2027.06 (Expected)*\
 _Comprehensive Search --- PyTorch SMoE Serving & Two-Stage Inference_
 - Built a two-stage inference pipeline across four ranking microservices, overlapping async query/user subgraph inference with retrieval and forwarding cached-state routing metadata to fine-ranking, unlocking latency headroom for model scaling.
+- Repaired PyTorch AOT cache generation and loading by removing data-dependent graph breaks, consolidating the affected path from five graphs to one and validating model snapshot loading in two regions.
 - Optimized 2.9B PyTorch Sparse MoE serving via per-namespace BMM for shared experts and direct fused Triton ops with ATen combine (5 $arrow$ 3 Python callbacks/bank), cutting BS=256 latency by 40% (40ms $arrow$ 24ms) for single-L20 deployment.
 - Eliminated startup CUDA OOM in the SMoE serving stack by removing redundant GPU weight initialization, cutting local peak GPU memory by 45% with bitwise parity across 392 output tensors.
-- Repaired PyTorch AOT cache generation and loading by removing data-dependent graph breaks, consolidating the affected path from five graphs to one and validating model snapshot loading in two regions.
 #v(-2pt)
 _Vertical & Local Service Search --- Distributed Training & Serving Optimization_
 - Led training framework migration across three teams, increasing batch throughput by 119% (82k $arrow$ 180k ins/s) while cutting stream CPU consumption by 64% and GPU allocation by 40% (8 $arrow$ 4 L20 GPUs in stream training).

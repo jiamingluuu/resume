@@ -7,7 +7,7 @@
 )
 
 #set page(
-  margin: (x: 0.9cm, y: 1.3cm),
+  margin: (x: 0.9cm, y: 1.0cm),
 )
 
 #set par(justify: true)
@@ -41,11 +41,15 @@
 == Work Experience
 #chiline()
 *TikTok* | Software Engineer Intern #h(1fr) *2026.05 -- 2027.06 (Expected)*\
-- Collaborated closely with MLEs to provide customized training & serving optimization solutions for two business lines.
-- Lead training framework migration across three teams, increased throughput by 119% (82k ins/s $arrow$ 180 ins/s) in batch training job, stream job's CPU consumption by 64% and GPU by 50% (8 $arrow$ 4 L20 GPUs), while preserving offline AUC.
-- Conducted thorough in-graph (kernel fusion, masking rewrite, graph break elimination) and out-graph (batching, service re-configuration) optimization of model serving, enhancing throughput by 17.4% and SM Active by 80.9%, freeing 48 L20 GPUs for reassignment to training and easing GPU capacity constraints.
-- Fixed startup CUDA OOM in a 2.9B-parameter PyTorch MoE model by eliminating redundant GPU weight initialization, reducing local peak GPU memory by 45% with bitwise parity across 392 output tensors.
-- Repaired PyTorch AOT cache generation and loading by removing data-dependent graph breaks, reducing the affected path from five graphs to one and validating model snapshot loading in two regions.
+_Comprehensive Search --- PyTorch SMoE Serving & Two-Stage Inference_
+- Built a two-stage inference pipeline across four ranking microservices, overlapping async query/user subgraph inference with retrieval and forwarding cached-state routing metadata to fine-ranking, unlocking latency headroom for model scaling.
+- Optimized 2.9B PyTorch Sparse MoE serving via per-namespace BMM for shared experts and direct fused Triton ops with ATen combine (5 $arrow$ 3 Python callbacks/bank), cutting BS=256 latency by 40% (40ms $arrow$ 24ms) for single-L20 deployment.
+- Eliminated startup CUDA OOM in the SMoE serving stack by removing redundant GPU weight initialization, cutting local peak GPU memory by 45% with bitwise parity across 392 output tensors.
+- Repaired PyTorch AOT cache generation and loading by removing data-dependent graph breaks, consolidating the affected path from five graphs to one and validating model snapshot loading in two regions.
+#v(-2pt)
+_Vertical & Local Service Search --- Distributed Training & Serving Optimization_
+- Led training framework migration across three teams, increasing batch throughput by 119% (82k $arrow$ 180k ins/s) while cutting stream CPU consumption by 64% and GPU allocation by 40% (8 $arrow$ 4 L20 GPUs in stream training).
+- Executed in-graph (kernel fusion, masking rewrite, graph-break elimination) and out-graph (batching, service tuning) serving optimizations, raising throughput by 17.4% and SM Active by 80.9% and freeing 48 L20 GPUs.
 
 *Tencent* | Software Engineer Intern #h(1fr) *2025.05 -- 2025.08* \
 - Optimized an alert root-cause analysis agent, saving 15+ engineering hours per week with 87\% diagnostic accuracy.
